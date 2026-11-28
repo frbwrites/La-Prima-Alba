@@ -4,37 +4,37 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lore · La Prima Alba</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tema.css">
 </head>
 <body>
-  <script src="../js/layout.js?v=4" data-base="../"></script>
-  <script src="../js/dati.js?v=4"></script>
-  <script src="../js/lore.js?v=4"></script>
+  <script src="../js/layout.js?v=5" data-base="../"></script>
+  <script src="../js/dati.js?v=5"></script>
+  <script src="../js/lore.js?v=5"></script>
   <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
   <main class="contenuto lore-grid">
-    <nav class="lore-menu" id="menu" aria-label="Indice della categoria"></nav>
+    <details class="lore-menu" id="menu" open><summary>Indice</summary></details>
     <article id="nota"></article>
   </main>
   <script>
     const { h } = PrimaAlba;
     const NASCOSTE_UI = ["immagine", "spotify", "pinterest"];
     Promise.all([Lore.carica("../"), PrimaAlba.carica("../data/").catch(() => null), fetch("../data/luoghi.json").then(r => r.json()).catch(() => [])]).then(async ([L, d, luoghi]) => {
-      const radice = document.getElementById("nota");
+      const radice = document.getElementById("nota"), menu = document.getElementById("menu");
       const n = L.perId.get(new URLSearchParams(location.search).get("id"));
-      if (!n) { radice.append(h("p", { text: "Nota non trovata." }), h("a", { class: "btn", href: "lore.html", text: "Torna alla lore" })); return; }
+      if (!n) { radice.append(h("p", { text: "Nota non trovata." }), h("a", { class: "btn", href: "lore.html", text: "Torna alla lore" })); menu.remove(); return; }
       document.title = n.titolo + " · La Prima Alba";
-      document.getElementById("menu").append(h("p", { class: "cat-titolo" }, h("a", { href: "lore.html", text: "Lore" }), " › " + n.categoria),
-        Lore.albero(L, L.note.filter(x => x.categoria === n.categoria), n.id));
+      menu.querySelector("summary").textContent = n.categoria;
+      menu.append(Lore.albero(L, L.note.filter(x => x.categoria === n.categoria), n.id));
+      if (matchMedia("(max-width: 820px)").matches) menu.open = false;
 
       const prop = chiave => { const k = Object.keys(n.props).find(x => x.toLowerCase() === chiave); return k ? n.props[k][0] : ""; };
-      radice.append(h("p", { class: "nota" }, [n.categoria, ...n.cartelle].join(" › ")), h("h1", { text: n.titolo }));
+      radice.append(h("div", { class: "chips" }, h("a", { class: "chip", href: "lore.html", text: "Lore" }), ...[n.categoria, ...n.cartelle].map(x => h("span", { class: "chip", text: x }))), h("h1", { text: n.titolo }));
       if (n.alias.length) radice.append(h("p", { class: "nota", text: "Detto anche: " + n.alias.join(", ") }));
       if (prop("immagine")) radice.append(h("img", { class: "ritratto", src: "../" + prop("immagine"), alt: n.titolo, width: 320 }));
 
       const righe = Object.entries(n.props).filter(([k]) => !NASCOSTE_UI.includes(k.toLowerCase()));
-      if (righe.length) radice.append(h("dl", { class: "scheda-lore" }, ...righe.flatMap(([k, vs]) =>
-        [h("dt", { text: k }), h("dd", {}, ...vs.flatMap((v, i) => [...(i ? [", "] : []), ...Lore.valore(L, v)]))])));
+      if (righe.length) radice.append(h("dl", { class: "scheda-lore" }, ...righe.flatMap(([k, vs]) => [h("dt", { text: k }), h("dd", {}, ...vs.map(v => Lore.chip(L, v)))])));
 
       const grezzo = await fetch("../" + encodeURI(n.file), { cache: "no-cache" }).then(r => r.text());
       let corpo = grezzo.replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
@@ -42,21 +42,24 @@
       const testo = h("div", { class: "testo" }); testo.innerHTML = marked.parse(Lore.conLink(L, corpo), { breaks: true });
       radice.append(testo);
 
+      const titoli = [...testo.querySelectorAll("h2, h3")];
+      if (titoli.length > 1) menu.append(h("nav", { class: "toc", "aria-label": "In questa pagina" }, h("p", { class: "cat-titolo", text: "In questa pagina" }),
+        h("ul", {}, ...titoli.map((t, i) => { t.id = "sez" + i; return h("li", { class: t.tagName === "H3" ? "sub" : "" }, h("a", { href: "#sez" + i, text: t.textContent })); }))));
+
       const sp = PrimaAlba.spotifyEmbed(prop("spotify"));
       if (sp) radice.append(h("iframe", { src: sp.src, height: sp.altezza, loading: "lazy", title: "Spotify", allow: "encrypted-media", style: "width:100%;max-width:640px;border:0;border-radius:12px" }));
       if (prop("pinterest")) radice.append(h("p", {}, h("a", { class: "btn", href: prop("pinterest"), target: "_blank", rel: "noopener", text: "Apri il moodboard su Pinterest" })));
 
-      // collegamenti con il resto del sito (per nome uguale)
       const nomi = [n.titolo, ...n.alias].map(Lore.norm), senzaCasata = nomi.map(x => x.replace(/^casata\s+/, ""));
       const sito = [];
-      luoghi.filter(l => l.tipo !== "regione" || true).filter(l => nomi.includes(Lore.norm(l.nome))).forEach(l => sito.push(["Vedi sulla mappa: " + l.nome, "mappa.html#" + l.id]));
+      luoghi.filter(l => nomi.includes(Lore.norm(l.nome))).forEach(l => sito.push(["Vedi sulla mappa: " + l.nome, "mappa.html#" + l.id]));
       if (d) {
         d.personaggi.filter(p => p.scheda === "completa" && nomi.includes(Lore.norm(PrimaAlba.nomeCompleto(p)))).forEach(p => sito.push(["Scheda personaggio: " + PrimaAlba.nomeCompleto(p), "personaggio.html?id=" + p.id]));
         d.gruppi.filter(g => senzaCasata.includes(Lore.norm(g.nome))).forEach(g => sito.push(["Albero genealogico: " + g.nome, "alberi.html#" + g.id]));
       }
-      if (sito.length) radice.append(h("h2", { text: "Sul sito" }), h("ul", {}, ...sito.map(([t, u]) => h("li", {}, h("a", { href: u, text: t })))));
+      if (sito.length) radice.append(h("h2", { text: "Sul sito" }), h("div", { class: "sul-sito" }, ...sito.map(([t, u]) => h("a", { class: "btn", href: u, text: t }))));
       const cit = n.citataIn.map(i => L.perId.get(i)).filter(Boolean);
-      if (cit.length) radice.append(h("h2", { text: "Citata in" }), h("ul", {}, ...cit.map(c => h("li", {}, h("a", { href: Lore.href(c), text: c.titolo })))));
+      if (cit.length) radice.append(h("h2", { text: "Citata in" }), h("div", { class: "chips" }, ...cit.map(c => h("a", { class: "chip", href: Lore.href(c), text: c.titolo }))));
     }).catch(e => document.getElementById("nota").append(h("p", { text: "Errore: " + e.message })));
   </script>
 </body>

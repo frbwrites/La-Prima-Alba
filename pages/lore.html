@@ -4,18 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lore · La Prima Alba</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../css/style.css?v=4">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/tema.css">
 </head>
 <body>
-  <script src="../js/layout.js?v=4" data-base="../"></script>
-  <script src="../js/dati.js?v=4"></script>
-  <script src="../js/lore.js?v=4"></script>
+  <script src="../js/layout.js?v=5" data-base="../"></script>
+  <script src="../js/dati.js?v=5"></script>
+  <script src="../js/lore.js?v=5"></script>
   <main class="contenuto">
     <h1>Lore</h1>
-    <p><input type="search" id="cerca" placeholder="Cerca nella lore…" aria-label="Cerca nella lore" autocomplete="off"></p>
+    <p class="sottotitolo">L’universo di Eden, voce per voce.</p>
+    <input type="search" id="cerca" placeholder="Cerca nella lore…" aria-label="Cerca nella lore" autocomplete="off">
     <div id="risultati"></div>
-    <div id="categorie"></div>
+    <div class="cat-grid" id="categorie"></div>
   </main>
   <script>
     const { h } = PrimaAlba;
@@ -23,12 +24,17 @@
       const cat = document.getElementById("categorie"), ris = document.getElementById("risultati");
       L.categorie.forEach(c => {
         const note = L.note.filter(n => n.categoria === c.nome);
-        cat.append(h("details", { class: "categoria" }, h("summary", { text: `${c.nome} (${note.length})` }), Lore.albero(L, note, null)));
+        const sotto = [...new Set(note.flatMap(n => n.cartelle.slice(0, 1)))].sort((a, b) => a.localeCompare(b, "it")).slice(0, 4);
+        cat.append(h("details", { class: "categoria" },
+          h("summary", {}, h("span", { class: "cat-nome", text: c.nome }), h("span", { class: "cat-conta", text: note.length + (note.length === 1 ? " voce" : " voci") }),
+            ...(sotto.length ? [h("span", { class: "cat-sotto", text: sotto.join(" · ") })] : [])),
+          ...Lore.gruppi(L, note)));
       });
       const estratto = (n, q) => {
         const t = n.testo, i = Lore.norm(t).indexOf(q);
-        if (i < 0) return n.riassunto;
-        return (i > 60 ? "…" : "") + t.slice(Math.max(0, i - 60), i + 140) + "…";
+        if (i < 0) return [n.riassunto];
+        const a = Math.max(0, i - 70);
+        return [(a ? "…" : "") + t.slice(a, i), h("mark", { text: t.slice(i, i + q.length) }), t.slice(i + q.length, i + 170) + "…"];
       };
       document.getElementById("cerca").addEventListener("input", e => {
         const q = Lore.norm(e.target.value);
@@ -37,9 +43,9 @@
         const tro = L.note.map(n => ({ n, p: Lore.norm(n.titolo).includes(q) ? 0 : n.alias.some(a => Lore.norm(a).includes(q)) ? 1 : Lore.norm(n.testo).includes(q) ? 2 : 9 }))
           .filter(x => x.p < 9).sort((a, b) => a.p - b.p || a.n.titolo.localeCompare(b.n.titolo, "it"));
         if (!tro.length) { ris.append(h("p", { class: "nota", text: "Nessun risultato." })); return; }
-        ris.append(h("ul", { class: "risultati" }, ...tro.map(({ n }) => h("li", {},
-          h("a", { href: Lore.href(n), text: n.titolo }), h("span", { class: "nota", text: " · " + [n.categoria, ...n.cartelle].join(" › ") }),
-          h("p", { class: "nota", text: estratto(n, q) })))));
+        ris.append(h("ul", { class: "risultati" }, ...tro.map(({ n }) => h("li", { class: "risultato" },
+          h("a", { href: Lore.href(n), text: n.titolo }), h("span", { class: "nota", text: "  " + [n.categoria, ...n.cartelle].join(" › ") }),
+          h("p", {}, ...estratto(n, q))))));
       });
     }).catch(e => document.getElementById("categorie").append(h("p", { text: "Errore: " + e.message })));
   </script>
