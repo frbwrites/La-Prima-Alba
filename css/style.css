@@ -309,3 +309,20 @@ a.card:hover { border-color: var(--ghiaccio); background: #101c2b; }
 #albero .nodo text { fill: var(--avorio); font-family: var(--font-testo); font-size: 15px; }
 #albero .nodo .sotto { fill: var(--avorio-spento); font-size: 11px; font-style: italic; }
 #albero .nodo.defunto { opacity: .65; }
+
+/* Mappa */
+#mappa { width: 100%; height: 68vh; min-height: 380px; display: block; cursor: grab; touch-action: none; background: #1b3442; }
+.marcatore { cursor: pointer; }
+.marcatore .sfondo { fill: #0b1620; fill-opacity: .9; stroke: var(--ghiaccio); stroke-width: 2; }
+.marcatore.capitale .sfondo { stroke: #f3d98b; stroke-width: 2.5; }
+.marcatore .glifo { fill: var(--avorio); }
+.marcatore.capitale .glifo { fill: #f3d98b; }
+.marcatore:hover .sfondo { fill: #14263a; }
+.marcatore.selezionato .sfondo { fill: var(--elettrico); stroke: #fff; }
+.marcatore.selezionato .glifo { fill: #fff; }
+.marcatore text { fill: var(--avorio); font-family: var(--font-titoli); font-size: 16px; font-weight: 600; stroke: #0b1620; stroke-width: 4px; paint-order: stroke; display: none; pointer-events: none; }
+.marcatore.etichetta text, .marcatore:hover text, .marcatore.selezionato text { display: block; }
+.marcatore.regione text { font-size: 22px; font-style: italic; fill: #fff; opacity: .9; }
+.marcatore:focus-visible { outline: none; }
+.marcatore:focus-visible .sfondo { stroke: #fff; stroke-width: 3; }
+.pannello .avviso { color: #ffd479; font-style: italic; }
