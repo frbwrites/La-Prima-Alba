@@ -36,8 +36,13 @@
       const righe = Object.entries(n.props).filter(([k]) => !NASCOSTE_UI.includes(k.toLowerCase()));
       if (righe.length) radice.append(h("dl", { class: "scheda-lore" }, ...righe.flatMap(([k, vs]) => [h("dt", { text: k }), h("dd", {}, ...vs.map(v => Lore.chip(L, v)))])));
 
-      const grezzo = await fetch("../" + encodeURI(n.file), { cache: "no-cache" }).then(r => r.text());
-      let corpo = grezzo.replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
+      // Se il file non si trova (es. GitHub lo ha trasformato in HTML) NON lo inserisco nella pagina
+      const risposta = await fetch("../" + encodeURI(n.file), { cache: "no-cache" }).catch(() => null);
+      const grezzo = risposta && risposta.ok ? await risposta.text() : null;
+      if (grezzo === null || /^\s*<(!doctype|html)/i.test(grezzo)) {
+        radice.append(h("p", { class: "nota", text: "Il testo di questa nota non è disponibile al momento." }));
+      }
+      let corpo = (grezzo === null || /^\s*<(!doctype|html)/i.test(grezzo) ? "" : grezzo).replace(/^---[ \t]*\r?\n[\s\S]*?\r?\n---[ \t]*(?:\r?\n|$)/, "");
       corpo = corpo.replace(new RegExp("^\\s*#\\s+" + n.titolo.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\s*\\n"), "");
       const testo = h("div", { class: "testo" }); testo.innerHTML = marked.parse(Lore.conLink(L, corpo), { breaks: true });
       radice.append(testo);
