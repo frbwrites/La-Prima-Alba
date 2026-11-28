@@ -2,7 +2,7 @@
 (function () {
   const base = document.currentScript.dataset.base || "";
   const voci = [
-    ["Lore", null],
+    ["Lore", "pages/lore.html"],
     ["Personaggi", "pages/personaggi.html"],
     ["Mappa", "pages/mappa.html"],
     ["Alberi genealogici", "pages/alberi.html"],

@@ -55,5 +55,25 @@
     return disegna(radice);
   }
 
-  global.Lore = { carica, trova, href, conLink, valore, albero, norm };
+
+  /* Valore di una proprietà come "chip" cliccabile */
+  function chip(L, v) {
+    const m = /^\s*\[\[([^\]|#^]+)(?:[#^][^\]|]*)?(?:\|([^\]]*))?\]\]\s*$/.exec(v);
+    if (m) {
+      const n = trova(L, m[1]), et = (m[2] || m[1]).trim();
+      return n ? h("a", { class: "chip", href: href(n), text: et }) : h("span", { class: "chip chip-spento", text: et });
+    }
+    return h("span", { class: "chip" }, ...valore(L, v));
+  }
+
+  /* Note raggruppate per sottocartella, come chip */
+  function gruppi(L, note) {
+    const per = new Map();
+    note.forEach(n => { const k = n.cartelle.join(" › "); (per.get(k) || per.set(k, []).get(k)).push(n); });
+    return [...per.entries()].sort((a, b) => a[0].localeCompare(b[0], "it")).map(([k, ns]) =>
+      h("div", { class: "gruppo-lore" }, ...(k ? [h("h3", { text: k })] : []),
+        h("ul", { class: "chips" }, ...ns.sort((a, b) => a.titolo.localeCompare(b.titolo, "it")).map(n => h("li", {}, h("a", { class: "chip", href: href(n), text: n.titolo }))))));
+  }
+
+  global.Lore = { chip, gruppi, carica, trova, href, conLink, valore, albero, norm };
 })(window);
