@@ -1,0 +1,498 @@
+[
+ {
+  "id": "edirne",
+  "nome": "Edirne",
+  "tipo": "capitale",
+  "regione": "Tara Barsei",
+  "x": 1731,
+  "y": 859,
+  "descrizione": "Capitale di Tara Barsei.",
+  "spoiler": 0
+ },
+ {
+  "id": "serentia",
+  "nome": "Serentia",
+  "tipo": "capitale",
+  "regione": "Yetzira",
+  "x": 1954,
+  "y": 794,
+  "descrizione": "Capitale di Yetzira.",
+  "spoiler": 0
+ },
+ {
+  "id": "izatu",
+  "nome": "Izatu",
+  "tipo": "capitale",
+  "regione": "Himeria",
+  "x": 1729,
+  "y": 1115,
+  "descrizione": "Capitale di Himeria.",
+  "spoiler": 0
+ },
+ {
+  "id": "satu-sarang",
+  "nome": "Satu Sarang",
+  "tipo": "capitale",
+  "regione": "Miralis",
+  "x": 1600,
+  "y": 1343,
+  "descrizione": "Capitale di Miralis.",
+  "spoiler": 0
+ },
+ {
+  "id": "clerance",
+  "nome": "Clérance",
+  "tipo": "capitale",
+  "regione": "Repubblica di Garlene",
+  "x": 309,
+  "y": 1088,
+  "descrizione": "Capitale della Repubblica di Garlene.",
+  "spoiler": 0
+ },
+ {
+  "id": "sedef-euyin",
+  "nome": "Sedef-euyin",
+  "tipo": "capitale",
+  "regione": "Altaj",
+  "x": 661,
+  "y": 997,
+  "descrizione": "Capitale di Altaj.",
+  "spoiler": 0
+ },
+ {
+  "id": "toverkroon",
+  "nome": "Toverkroon",
+  "tipo": "capitale",
+  "regione": "Regno di Howl",
+  "x": 470,
+  "y": 1238,
+  "descrizione": "Capitale del Regno di Howl.",
+  "spoiler": 0
+ },
+ {
+  "id": "glimmore",
+  "nome": "Glimmore",
+  "tipo": "capitale",
+  "regione": "Basker",
+  "x": 380,
+  "y": 755,
+  "descrizione": "Capitale di Basker.",
+  "spoiler": 0,
+  "approssimato": true
+ },
+ {
+  "id": "novy-prist",
+  "nome": "Nový Příst",
+  "tipo": "capitale",
+  "regione": "Spirala",
+  "x": 180,
+  "y": 650,
+  "descrizione": "Capitale di Spirala.",
+  "spoiler": 0,
+  "approssimato": true
+ },
+ {
+  "id": "histria",
+  "nome": "Histria",
+  "tipo": "citta",
+  "regione": "Fraia, Tara Barsei",
+  "x": 1276,
+  "y": 919,
+  "descrizione": "Capoluogo di Fraia.",
+  "spoiler": 0,
+  "approssimato": true
+ },
+ {
+  "id": "osvern",
+  "nome": "Osvern",
+  "tipo": "citta",
+  "regione": "Orahova, Tara Barsei",
+  "x": 1491,
+  "y": 820,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "vrazja",
+  "nome": "Vrazja",
+  "tipo": "citta",
+  "regione": "Raulac, Tara Barsei",
+  "x": 1576,
+  "y": 1009,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "yereniv",
+  "nome": "Yereniv",
+  "tipo": "citta",
+  "regione": "Zoraia, Tara Barsei",
+  "x": 1769,
+  "y": 968,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "forte-durster",
+  "nome": "Forte Durster",
+  "tipo": "fortezza",
+  "regione": "Valle di Durst, Tara Barsei",
+  "x": 1391,
+  "y": 997,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "osthaven",
+  "nome": "Osthaven",
+  "tipo": "citta",
+  "regione": "Regno di Howl",
+  "x": 665,
+  "y": 1265,
+  "descrizione": "Il luogo in cui si svolge la confessione.",
+  "spoiler": 1
+ },
+ {
+  "id": "dhenkarpo",
+  "nome": "Monastero di Dhenkarpo",
+  "tipo": "luogo",
+  "regione": "Altaj, Vette di Kyrana",
+  "x": 715,
+  "y": 750,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "la-rovina",
+  "nome": "La Rovina",
+  "tipo": "luogo",
+  "regione": "Yetzira",
+  "x": 1914,
+  "y": 878,
+  "descrizione": "Tutte le regioni interne di Yetzira.",
+  "spoiler": 0
+ },
+ {
+  "id": "beinagrind",
+  "nome": "Beinagrind",
+  "tipo": "montagna",
+  "regione": "Tra Cerchia Nordica e Tara Barsei",
+  "x": 1528,
+  "y": 778,
+  "descrizione": "Catena montuosa che separa la Cerchia Nordica dal resto del continente.",
+  "spoiler": 0
+ },
+ {
+  "id": "bailor",
+  "nome": "Catena di Băilor",
+  "tipo": "montagna",
+  "regione": "Tara Barsei",
+  "x": 1600,
+  "y": 853,
+  "descrizione": "Va dal Monte Vătradul al Monte Lancia dell’Est.",
+  "spoiler": 0
+ },
+ {
+  "id": "vatradul",
+  "nome": "Monte Vătradul",
+  "tipo": "montagna",
+  "regione": "Tara Barsei",
+  "x": 1412,
+  "y": 875,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "lancia-dellest",
+  "nome": "Monte Lancia dell’Est",
+  "tipo": "montagna",
+  "regione": "Tara Barsei",
+  "x": 1729,
+  "y": 834,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "kudur",
+  "nome": "Catena del Kudur",
+  "tipo": "montagna",
+  "regione": "Tara Barsei e Himeria",
+  "x": 1576,
+  "y": 1059,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "valico-rosso",
+  "nome": "Valico Rosso",
+  "tipo": "montagna",
+  "regione": "Tara Barsei e Himeria",
+  "x": 1741,
+  "y": 1045,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "vette-di-kyrana",
+  "nome": "Vette di Kyrana",
+  "tipo": "montagna",
+  "regione": "Altaj",
+  "x": 720,
+  "y": 820,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "sangue-del-gigante",
+  "nome": "Il Sangue del Gigante",
+  "tipo": "montagna",
+  "regione": "Altaj",
+  "x": 640,
+  "y": 930,
+  "descrizione": "Catena montuosa.",
+  "spoiler": 0
+ },
+ {
+  "id": "spina-del-gigante",
+  "nome": "La Spina del Gigante",
+  "tipo": "montagna",
+  "regione": "Altaj",
+  "x": 545,
+  "y": 1045,
+  "descrizione": "Catena montuosa.",
+  "spoiler": 0
+ },
+ {
+  "id": "amsvartnir",
+  "nome": "Amsvartnir",
+  "tipo": "naturale",
+  "regione": "Cerchia Nordica",
+  "x": 1494,
+  "y": 638,
+  "descrizione": "Sistema di laghi glaciali che frammentano il nord.",
+  "spoiler": 0
+ },
+ {
+  "id": "valli-di-warqum",
+  "nome": "Valli di Warqum",
+  "tipo": "naturale",
+  "regione": "Himeria",
+  "x": 1514,
+  "y": 1228,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "stretto-di-janos",
+  "nome": "Stretto di Janos",
+  "tipo": "naturale",
+  "regione": "Tara Barsei",
+  "x": 1346,
+  "y": 873,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "golfo-della-luna",
+  "nome": "Golfo della Luna",
+  "tipo": "naturale",
+  "regione": "Tara Barsei",
+  "x": 1785,
+  "y": 805,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "le-moors",
+  "nome": "Le Moors",
+  "tipo": "naturale",
+  "regione": "Basker",
+  "x": 525,
+  "y": 713,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "valli-di-lhogyal",
+  "nome": "Valli di Lhogyal",
+  "tipo": "naturale",
+  "regione": "Altaj, Vette di Kyrana",
+  "x": 735,
+  "y": 847,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "costa-dei-fiori",
+  "nome": "Costa dei Fiori",
+  "tipo": "naturale",
+  "regione": "Repubblica di Garlene",
+  "x": 196,
+  "y": 1141,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "cerchia-nordica",
+  "nome": "Cerchia Nordica",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1519,
+  "y": 723,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "tara-barsei",
+  "nome": "Tara Barsei",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1584,
+  "y": 898,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "yetzira",
+  "nome": "Yetzira",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1874,
+  "y": 843,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "himeria",
+  "nome": "Himeria",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1684,
+  "y": 1173,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "miralis",
+  "nome": "Miralis",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1554,
+  "y": 1298,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "spirala",
+  "nome": "Spirala",
+  "tipo": "regione",
+  "regione": "",
+  "x": 230,
+  "y": 630,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "basker",
+  "nome": "Basker",
+  "tipo": "regione",
+  "regione": "",
+  "x": 455,
+  "y": 762,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "garlene",
+  "nome": "Repubblica di Garlene",
+  "tipo": "regione",
+  "regione": "",
+  "x": 240,
+  "y": 1025,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "altaj",
+  "nome": "Altaj",
+  "tipo": "regione",
+  "regione": "",
+  "x": 570,
+  "y": 1005,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "howl",
+  "nome": "Regno di Howl",
+  "tipo": "regione",
+  "regione": "",
+  "x": 555,
+  "y": 1185,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "fraia",
+  "nome": "Fraia",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1293,
+  "y": 877,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "orahova",
+  "nome": "Orahova",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1474,
+  "y": 799,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "valle-gheata",
+  "nome": "Valle Gheata",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1620,
+  "y": 860,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "raulac",
+  "nome": "Raulac",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1576,
+  "y": 935,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "zoraia",
+  "nome": "Zoraia",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1763,
+  "y": 928,
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "valle-di-durst",
+  "nome": "Valle di Durst",
+  "tipo": "regione",
+  "regione": "",
+  "x": 1399,
+  "y": 969,
+  "descrizione": "",
+  "spoiler": 0,
+  "gruppi": [
+   "valle-di-durst"
+  ]
+ }
+]
