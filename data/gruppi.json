@@ -1,0 +1,93 @@
+[
+ {
+  "id": "von-castel",
+  "nome": "Von Castel",
+  "tipo": "casata",
+  "colore": "#9e9e9e",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "mangden",
+  "nome": "Mangden",
+  "tipo": "casata",
+  "colore": "#648e6c",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "dunstad",
+  "nome": "Dunstad",
+  "tipo": "casata",
+  "colore": "#f09ea0",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "stouzos",
+  "nome": "Stouzos",
+  "tipo": "casata",
+  "colore": "#a0b4f2",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "caradja",
+  "nome": "Caradja",
+  "tipo": "casata",
+  "colore": "#fadc6e",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "ilok",
+  "nome": "Ilok",
+  "tipo": "casata",
+  "colore": "#d8a0f0",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "garai",
+  "nome": "Garai",
+  "tipo": "casata",
+  "colore": "#cccccc",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0,
+  "inArrivo": true
+ },
+ {
+  "id": "sarqil",
+  "nome": "Sarqil",
+  "tipo": "famiglia",
+  "colore": "#4a4cc4",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "valle-di-durst",
+  "nome": "Villaggio sconosciuto nella Valle di Durst",
+  "tipo": "villaggio",
+  "colore": "#e0606c",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ },
+ {
+  "id": "zilmorin",
+  "nome": "Villaggio di Zilmorin",
+  "tipo": "villaggio",
+  "colore": "#5f9a70",
+  "stemma": "",
+  "descrizione": "",
+  "spoiler": 0
+ }
+]

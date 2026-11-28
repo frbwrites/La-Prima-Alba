@@ -1,0 +1,400 @@
+[
+ {
+  "id": "r001",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "zuzana",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r002",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "egon",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r003",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "iacob",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r004",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "ortimir",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r005",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "terez",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r006",
+  "tipo": "trasformato",
+  "da": "klimt",
+  "a": "irinel",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r007",
+  "tipo": "fratelli",
+  "da": "roxanne",
+  "a": "dimitri",
+  "spoiler": 0
+ },
+ {
+  "id": "r008",
+  "tipo": "genitore",
+  "da": "klimt",
+  "a": "roxanne",
+  "spoiler": 0,
+  "daVerificare": true,
+  "nota": "Dallo schema: legame con Klimt non specificato"
+ },
+ {
+  "id": "r009",
+  "tipo": "genitore",
+  "da": "klimt",
+  "a": "dimitri",
+  "spoiler": 0,
+  "daVerificare": true,
+  "nota": "Dallo schema: legame con Klimt non specificato"
+ },
+ {
+  "id": "r010",
+  "tipo": "trasformato",
+  "da": "zuzana",
+  "a": "grima",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r011",
+  "tipo": "trasformato",
+  "da": "grima",
+  "a": "stefan",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r012",
+  "tipo": "trasformato",
+  "da": "egon",
+  "a": "farkas",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r013",
+  "tipo": "trasformato",
+  "da": "egon",
+  "a": "gregor",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r014",
+  "tipo": "trasformato",
+  "da": "egon",
+  "a": "walpurga",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r015",
+  "tipo": "trasformato",
+  "da": "egon",
+  "a": "cedrik",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r016",
+  "tipo": "trasformato",
+  "da": "farkas",
+  "a": "blanka",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r017",
+  "tipo": "trasformato",
+  "da": "gregor",
+  "a": "volker",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r018",
+  "tipo": "trasformato",
+  "da": "iacob",
+  "a": "cezar",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r019",
+  "tipo": "trasformato",
+  "da": "iacob",
+  "a": "eduard",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r020",
+  "tipo": "trasformato",
+  "da": "iacob",
+  "a": "viora",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r021",
+  "tipo": "trasformato",
+  "da": "ortimir",
+  "a": "otilia",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r022",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "otto",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r023",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "olga",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r024",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "orace",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r025",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "octavian",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r026",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "ohannes",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r027",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "odessa",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r028",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "ozana",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r029",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "ovidius",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r030",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "oskar",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r031",
+  "tipo": "trasformato",
+  "da": "otilia",
+  "a": "oren",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r032",
+  "tipo": "gemelli",
+  "da": "octavian",
+  "a": "ohannes",
+  "spoiler": 0
+ },
+ {
+  "id": "r033",
+  "tipo": "trasformato",
+  "da": "terez",
+  "a": "sabin",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r034",
+  "tipo": "trasformato",
+  "da": "terez",
+  "a": "julia",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r035",
+  "tipo": "trasformato",
+  "da": "terez",
+  "a": "csilla",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r036",
+  "tipo": "trasformato",
+  "da": "terez",
+  "a": "beatrix",
+  "spoiler": 0,
+  "ruolo": "mater"
+ },
+ {
+  "id": "r037",
+  "tipo": "trasformato",
+  "da": "sabin",
+  "a": "ferenc",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r038",
+  "tipo": "trasformato",
+  "da": "ferenc",
+  "a": "ylana",
+  "spoiler": 0,
+  "ruolo": "pater"
+ },
+ {
+  "id": "r039",
+  "tipo": "genitore",
+  "da": "beirak",
+  "a": "mordechai",
+  "spoiler": 0
+ },
+ {
+  "id": "r040",
+  "tipo": "genitore",
+  "da": "niniaya",
+  "a": "mordechai",
+  "spoiler": 0
+ },
+ {
+  "id": "r041",
+  "tipo": "genitore",
+  "da": "durst-padre",
+  "a": "lisbeth",
+  "spoiler": 0
+ },
+ {
+  "id": "r042",
+  "tipo": "genitore",
+  "da": "durst-madre",
+  "a": "lisbeth",
+  "spoiler": 0
+ },
+ {
+  "id": "r043",
+  "tipo": "genitore",
+  "da": "durst-padre",
+  "a": "durst-sorella",
+  "spoiler": 0
+ },
+ {
+  "id": "r044",
+  "tipo": "genitore",
+  "da": "durst-madre",
+  "a": "durst-sorella",
+  "spoiler": 0
+ },
+ {
+  "id": "r045",
+  "tipo": "amore",
+  "da": "misha",
+  "a": "roxanne",
+  "spoiler": 0
+ },
+ {
+  "id": "r046",
+  "tipo": "amore",
+  "da": "stefan",
+  "a": "lisbeth",
+  "spoiler": 0
+ },
+ {
+  "id": "r047",
+  "tipo": "amore",
+  "da": "farkas",
+  "a": "blanka",
+  "spoiler": 0
+ },
+ {
+  "id": "r048",
+  "tipo": "amore",
+  "da": "ferenc",
+  "a": "ylana",
+  "spoiler": 0
+ },
+ {
+  "id": "r049",
+  "tipo": "genitore",
+  "da": "mioara",
+  "a": "misha",
+  "ruolo": "madre",
+  "spoiler": 0
+ },
+ {
+  "id": "r050",
+  "tipo": "genitore",
+  "da": "daniel",
+  "a": "misha",
+  "ruolo": "padre",
+  "spoiler": 0
+ },
+ {
+  "id": "r051",
+  "tipo": "genitore",
+  "da": "annica",
+  "a": "mioara",
+  "ruolo": "madre",
+  "spoiler": 0
+ }
+]
