@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scheda · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/layout.js" data-base="../"></script>
+  <script src="../js/dati.js"></script>
+  <main class="contenuto scheda" id="scheda"></main>
+  <script>
+    const { h } = PrimaAlba;
+    const radice = document.getElementById("scheda");
+    PrimaAlba.carica("../data/").then(d => {
+      const id = new URLSearchParams(location.search).get("id");
+      const p = d.persona.get(id);
+      if (!p) { radice.append(h("p", { text: "Personaggio non trovato." }), h("a", { class: "btn", href: "personaggi.html", text: "Torna ai personaggi" })); return; }
+      const g = d.gruppo.get(p.gruppo);
+      document.title = PrimaAlba.nomeCompleto(p) + " · La Prima Alba";
+
+      const pallino = h("span", { class: "pallino" }); pallino.style.background = g ? g.colore : "var(--elettrico)";
+      radice.append(h("h1", { text: PrimaAlba.nomeCompleto(p) }));
+      radice.append(h("p", { class: "meta" }, pallino,
+        [p.ruolo, g && g.nome, p.stato + (p.defunto ? ", defunto/a" : ""), p.cognomePrecedente && "già " + p.cognomePrecedente].filter(Boolean).join(" · ")));
+
+      if (p.immagine) radice.append(h("img", { class: "ritratto", src: "../" + p.immagine, alt: PrimaAlba.nomeCompleto(p), width: 320 }));
+      if (p.citazione) radice.append(h("blockquote", { text: p.citazione }));
+      radice.append(h("p", { text: p.descrizione || "Scheda in preparazione." }));
+
+      const sp = PrimaAlba.spotifyEmbed(p.spotify);
+      if (sp || p.pinterest) radice.append(h("h2", { text: "Musica e immagini" }));
+      if (sp) radice.append(h("iframe", { src: sp.src, height: sp.altezza, loading: "lazy", title: "Spotify", allow: "encrypted-media" }));
+      if (p.pinterest) radice.append(h("p", {}, h("a", { class: "btn", href: p.pinterest, target: "_blank", rel: "noopener", text: "Apri il moodboard su Pinterest" })));
+
+      const rel = PrimaAlba.relazioniDi(d, id);
+      if (rel.length) {
+        const ul = h("ul", { class: "legami" });
+        rel.forEach(r => { const x = PrimaAlba.descrivi(r, id); ul.append(h("li", {}, x.etichetta + " ", PrimaAlba.link(d, x.altro), x.nota)); });
+        radice.append(h("h2", { text: "Legami" }), ul);
+      }
+      radice.append(h("p", {}, h("a", { class: "btn", href: "alberi.html#" + id, text: "Vedi nell’albero genealogico" })), h("p", {}, h("a", { href: "personaggi.html", text: "Tutti i personaggi" })));
+    }).catch(e => radice.append(h("p", { text: "Errore: " + e.message })));
+  </script>
+</body>
+</html>

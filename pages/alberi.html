@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Alberi genealogici · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/layout.js" data-base="../"></script>
+  <script src="../js/dati.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <main class="contenuto">
+    <h1>Alberi genealogici</h1>
+    <div class="filtri" id="tab" role="group" aria-label="Scegli albero"></div>
+    <div class="area-albero">
+      <div class="tela">
+        <svg id="albero" role="img" aria-label="Albero genealogico interattivo"></svg>
+        <div class="zoom"><button id="piu" aria-label="Ingrandisci">+</button><button id="meno" aria-label="Riduci">−</button><button id="adatta" aria-label="Adatta alla finestra">⤢</button></div>
+      </div>
+      <aside class="pannello" id="pannello" aria-live="polite"></aside>
+    </div>
+    <p class="nota">Linea continua: trasformazione (immortali) o filiazione (mortali). Rosa tratteggiata: amore. Punteggiata: fratelli o gemelli. Tratteggiata e sbiadita: legame da confermare. † indica un personaggio defunto. Trascina per spostarti, usa la rotella o i pulsanti per lo zoom.</p>
+  </main>
+  <script>
+    const { h } = PrimaAlba;
+    const L = 160, A = 40, PASSO_X = 230, PASSO_Y = 54;
+
+    PrimaAlba.carica("../data/").then(d => {
+      const viste = [
+        { id: "immortali", nome: "Tutti gli immortali", ids: d.personaggi.filter(p => p.stato === "immortale").map(p => p.id) },
+        ...d.gruppi.map(g => ({ id: g.id, nome: g.nome.replace(/^Villaggio (sconosciuto )?(di |nella )?/, ""), inArrivo: g.inArrivo,
+                                ids: d.personaggi.filter(p => p.gruppo === g.id).map(p => p.id) })),
+      ];
+      const svg = d3.select("#albero"), cont = svg.append("g");
+      const zoom = d3.zoom().scaleExtent([0.15, 2.5]).on("zoom", e => cont.attr("transform", e.transform));
+      svg.call(zoom);
+      let bbox;
+
+      const adatta = () => {
+        const W = svg.node().clientWidth, H = svg.node().clientHeight;
+        const k = Math.min(W / bbox.w, H / bbox.h, 1.1);
+        svg.transition().duration(300).call(zoom.transform,
+          d3.zoomIdentity.translate((W - bbox.w * k) / 2 - bbox.x * k, (H - bbox.h * k) / 2 - bbox.y * k).scale(k));
+      };
+
+      function mostra(vista, selId) {
+        document.querySelectorAll("#tab button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.id === vista.id)));
+        cont.selectAll("*").remove();
+        const ids = new Set(vista.ids);
+        const archi = d.relazioni.filter(r => ["trasformato", "genitore"].includes(r.tipo) && ids.has(r.da) && ids.has(r.a));
+        const genitori = new Map(), figli = new Map();
+        archi.forEach(r => {
+          if (!genitori.has(r.a)) genitori.set(r.a, []); genitori.get(r.a).push(r);
+          if (!figli.has(r.da)) figli.set(r.da, []); figli.get(r.da).push(r.a);
+        });
+
+        // generazione = colonna; chi non ha genitori viene avvicinato ai figli
+        const gen = new Map();
+        const calcola = id => { if (!gen.has(id)) { const ps = genitori.get(id) || []; gen.set(id, ps.length ? 1 + Math.max(...ps.map(r => calcola(r.da))) : 0); } return gen.get(id); };
+        vista.ids.forEach(calcola);
+        vista.ids.forEach(id => { if (!(genitori.get(id) || []).length && figli.get(id)) gen.set(id, Math.min(...figli.get(id).map(c => gen.get(c))) - 1); });
+
+        // posizione verticale con d3.tree (primo genitore = genitore principale)
+        const nodo = id => ({ id, children: (figli.get(id) || []).filter(c => genitori.get(c)[0].da === id).map(nodo) });
+        const radici = vista.ids.filter(i => !(genitori.get(i) || []).length);
+        const albero = d3.tree().nodeSize([PASSO_Y, PASSO_X])(d3.hierarchy({ id: "__v", children: radici.map(nodo) }));
+        const pos = new Map();
+        albero.descendants().filter(n => n.data.id !== "__v").forEach(n => pos.set(n.data.id, { x: gen.get(n.data.id) * PASSO_X, y: n.x }));
+
+        const curva = (a, b) => { const m = (a.x + L + b.x) / 2; return `M${a.x + L},${a.y} C${m},${a.y} ${m},${b.y} ${b.x},${b.y}`; };
+        const laterale = (a, b) => { const x = Math.max(a.x, b.x) + L; return `M${a.x + L},${a.y} Q${x + 55},${(a.y + b.y) / 2} ${b.x + L},${b.y}`; };
+
+        archi.forEach(r => cont.append("path").attr("class", "arco" + (r.daVerificare ? " dubbio" : "")).attr("d", curva(pos.get(r.da), pos.get(r.a))));
+        d.relazioni.filter(r => ["amore", "fratelli", "gemelli"].includes(r.tipo) && ids.has(r.da) && ids.has(r.a))
+          .forEach(r => cont.append("path").attr("class", "arco " + (r.tipo === "amore" ? "amore" : "fratelli")).attr("d", laterale(pos.get(r.da), pos.get(r.a))));
+
+        vista.ids.forEach(id => {
+          const p = d.persona.get(id), g = d.gruppo.get(p.gruppo), q = pos.get(id);
+          const sire = d.relazioni.find(r => r.tipo === "trasformato" && r.da === id && r.ruolo);
+          const sotto = p.ruolo || (sire ? sire.ruolo[0].toUpperCase() + sire.ruolo.slice(1) : "");
+          const n = cont.append("g").attr("class", "nodo" + (p.defunto ? " defunto" : "")).attr("data-id", id)
+            .attr("transform", `translate(${q.x},${q.y - A / 2})`).attr("tabindex", 0).attr("role", "button")
+            .attr("aria-label", PrimaAlba.nomeCompleto(p));
+          n.append("rect").attr("width", L).attr("height", A).attr("rx", 4).attr("stroke", g ? g.colore : "#9cc6ff");
+          n.append("text").attr("x", 10).attr("y", sotto ? 18 : 25).text((p.defunto ? "† " : "") + (p.nome || p.etichetta));
+          if (sotto) n.append("text").attr("class", "sotto").attr("x", 10).attr("y", 33).text(sotto);
+          const scegli = () => seleziona(id);
+          n.on("click", scegli).on("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); scegli(); } });
+        });
+
+        const xs = [...pos.values()];
+        const x0 = d3.min(xs, q => q.x) - 20, y0 = d3.min(xs, q => q.y) - 40;
+        bbox = { x: x0, y: y0, w: d3.max(xs, q => q.x) + L + 80 - x0, h: d3.max(xs, q => q.y) + 40 - y0 };
+        adatta();
+        selId && ids.has(selId) ? seleziona(selId) : vuoto();
+      }
+
+      function vuoto() {
+        document.getElementById("pannello").replaceChildren(h("p", { class: "nota", text: "Tocca un personaggio per vedere i suoi legami." }));
+        cont.selectAll(".nodo").classed("selezionato", false);
+      }
+
+      function seleziona(id) {
+        const p = d.persona.get(id), g = d.gruppo.get(p.gruppo), pn = document.getElementById("pannello");
+        cont.selectAll(".nodo").classed("selezionato", function () { return this.dataset.id === id; });
+        pn.replaceChildren(
+          h("h2", { text: PrimaAlba.nomeCompleto(p) }),
+          h("p", { class: "nota", text: [p.ruolo, g && g.nome, p.stato + (p.defunto ? ", defunto/a" : "")].filter(Boolean).join(" · ") }));
+        const ul = h("ul");
+        PrimaAlba.relazioniDi(d, id).forEach(r => { const x = PrimaAlba.descrivi(r, id); ul.append(h("li", {}, x.etichetta + " ", PrimaAlba.link(d, x.altro), x.nota)); });
+        if (ul.children.length) pn.append(ul);
+        if (p.scheda === "completa") pn.append(h("a", { class: "btn", href: "personaggio.html?id=" + id, text: "Apri la scheda" }));
+      }
+
+      const tab = document.getElementById("tab");
+      viste.forEach(v => {
+        const b = h("button", { type: "button", text: v.nome + (v.inArrivo ? " (in arrivo)" : "") });
+        b.dataset.id = v.id; if (v.inArrivo) b.disabled = true;
+        b.onclick = () => { history.replaceState(null, "", "#" + v.id); mostra(v); };
+        tab.append(b);
+      });
+      document.getElementById("piu").onclick = () => svg.transition().call(zoom.scaleBy, 1.3);
+      document.getElementById("meno").onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.3);
+      document.getElementById("adatta").onclick = adatta;
+
+      // apertura da link: #gruppo oppure #personaggio
+      const hash = decodeURIComponent(location.hash.slice(1));
+      let vista = viste.find(v => v.id === hash), sel = null;
+      if (!vista && d.persona.has(hash)) { sel = hash; const p = d.persona.get(hash); vista = viste.find(v => v.id === p.gruppo) || viste[0]; }
+      mostra(vista || viste[0], sel);
+    }).catch(e => { document.getElementById("pannello").textContent = "Errore: " + e.message; });
+  </script>
+</body>
+</html>

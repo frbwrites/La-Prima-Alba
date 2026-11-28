@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Personaggi · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <script src="../js/layout.js" data-base="../"></script>
+  <script src="../js/dati.js"></script>
+  <main class="contenuto">
+    <h1>Personaggi</h1>
+    <div class="filtri" id="filtri" role="group" aria-label="Filtra per casata o famiglia"></div>
+    <ul class="cards" id="schede"></ul>
+    <h2>Compaiono negli alberi</h2>
+    <p class="nota">Questi personaggi non hanno ancora una scheda: li trovi nell’albero genealogico.</p>
+    <ul class="chips" id="altri"></ul>
+  </main>
+  <script>
+    const { h } = PrimaAlba;
+    PrimaAlba.carica("../data/").then(d => {
+      let filtro = null;
+      const barra = document.getElementById("filtri");
+      const voci = [{ id: null, nome: "Tutti" }, ...d.gruppi.filter(g => d.personaggi.some(p => p.scheda === "completa" && p.gruppo === g.id))];
+      const disegna = () => {
+        const ok = p => !filtro || p.gruppo === filtro;
+        const schede = document.getElementById("schede"), altri = document.getElementById("altri");
+        schede.replaceChildren(); altri.replaceChildren();
+        d.personaggi.filter(ok).forEach(p => {
+          const g = d.gruppo.get(p.gruppo);
+          if (p.scheda === "completa") {
+            const a = h("a", { class: "card scheda-card", href: "personaggio.html?id=" + p.id },
+              h("h3", { text: PrimaAlba.nomeCompleto(p) }),
+              h("p", { text: p.ruolo || (g ? g.nome : "") }));
+            a.style.borderTopColor = g ? g.colore : "var(--elettrico)";
+            schede.append(h("li", {}, a));
+          } else {
+            altri.append(h("li", {}, h("a", { class: "chip", href: "alberi.html#" + p.id, text: (p.defunto ? "† " : "") + PrimaAlba.nomeCompleto(p) })));
+          }
+        });
+        barra.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String((b.dataset.id || null) === filtro)));
+      };
+      voci.forEach(v => {
+        const b = h("button", { type: "button", text: v.nome });
+        if (v.id) b.dataset.id = v.id;
+        b.onclick = () => { filtro = v.id || null; disegna(); };
+        barra.append(b);
+      });
+      disegna();
+    }).catch(e => document.getElementById("schede").append(PrimaAlba.h("li", { text: "Errore: " + e.message })));
+  </script>
+</body>
+</html>
