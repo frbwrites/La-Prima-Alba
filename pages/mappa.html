@@ -22,7 +22,7 @@
       </div>
       <aside class="pannello" id="pannello" aria-live="polite"></aside>
     </div>
-    <p class="nota">Trascina per spostarti, usa la rotella o i pulsanti per lo zoom. Con l’ingrandimento compaiono le etichette di tutti i luoghi.</p>
+    <p class="nota">Trascina per spostarti, usa la rotella o i pulsanti per lo zoom. Avvicinandoti compaiono più luoghi e le loro etichette.</p>
   </main>
   <script>
     const { h } = PrimaAlba;
@@ -34,14 +34,16 @@
     const MAPPA = { src: "../assets/mappe/mondo-di-eden.jpg", w: 2048, h: 1878, dettagli: [] };
     const VISTE = [["Tutto il mondo", [0, 440, 2048, 1100]], ["Regni dell’Ovest", [0, 540, 880, 900]],
                    ["Regni dell’Est", [1120, 470, 930, 1060]], ["Tara Barsei", [1133, 696, 700, 400]]];
+    /* Icone: disegnate in un riquadro da -10 a +10, centrate sullo 0.
+       `da` = zoom minimo da cui il marcatore compare (0 = sempre). */
     const TIPI = {
-      capitale: { nome: "Capitali", simbolo: d3.symbolCircle, area: 300, sempre: true },
-      citta: { nome: "Città", simbolo: d3.symbolCircle, area: 130 },
-      fortezza: { nome: "Fortezze", simbolo: d3.symbolSquare, area: 130 },
-      luogo: { nome: "Luoghi notevoli", simbolo: d3.symbolStar, area: 190 },
-      montagna: { nome: "Montagne", simbolo: d3.symbolTriangle, area: 150 },
-      naturale: { nome: "Luoghi naturali", simbolo: d3.symbolDiamond, area: 140 },
-      regione: { nome: "Nomi delle regioni", simbolo: null, area: 0, sempre: true, spento: true },
+      capitale: { nome: "Capitali", da: 0, sempre: true, glifo: "M-8,5 L-8,-4 L-4,0 L0,-6 L4,0 L8,-4 L8,5 Z" },
+      citta: { nome: "Città", da: 0.6, glifo: "M-6,6 V-1 L0,-7 L6,-1 V6 Z" },
+      fortezza: { nome: "Fortezze", da: 0.6, glifo: "M-7,6 V-5 H-4 V-3 H-1.5 V-5 H1.5 V-3 H4 V-5 H7 V6 Z" },
+      luogo: { nome: "Luoghi notevoli", da: 0.75, glifo: "M0,-8 L2,-2 L8,0 L2,2 L0,8 L-2,2 L-8,0 L-2,-2 Z" },
+      montagna: { nome: "Montagne", da: 0.75, glifo: "M-9,6 L-3,-5 L0,0 L3,-7 L9,6 Z" },
+      naturale: { nome: "Luoghi naturali", da: 0.75, glifo: "M0,-8 C5,-1 7,2 7,4 A7,7 0 0 1 -7,4 C-7,2 -5,-1 0,-8 Z" },
+      regione: { nome: "Nomi delle regioni", da: 0, sempre: true, spento: true },
     };
 
     Promise.all([PrimaAlba.carica("../data/"), fetch("../data/luoghi.json", { cache: "no-cache" }).then(r => r.json())]).then(([d, luoghi]) => {
@@ -58,18 +60,20 @@
       svg.call(zoom);
 
       function aggiorna() {
+        const f = Math.max(0.6, Math.min(1, k)); // a zoom basso i marcatori sono più piccoli
         strato.selectAll(".marcatore")
-          .attr("transform", l => `translate(${l.x},${l.y}) scale(${1 / k})`)
-          .style("display", l => attivi.has(l.tipo) ? null : "none")
-          .classed("etichetta", l => (TIPI[l.tipo].sempre && attivi.has(l.tipo)) || k >= 1.6);
+          .attr("transform", l => `translate(${l.x},${l.y}) scale(${f / k})`)
+          .style("display", l => attivi.has(l.tipo) && (k >= TIPI[l.tipo].da || l.id === corrente) ? null : "none")
+          .classed("etichetta", l => (TIPI[l.tipo].sempre && attivi.has(l.tipo)) || k >= 0.9);
         cont.selectAll(".dettaglio").style("display", function () { return k >= +this.dataset.da ? null : "none"; });
       }
 
       luoghi.forEach(l => {
         const t = TIPI[l.tipo];
         const g = strato.append("g").datum(l).attr("class", "marcatore " + l.tipo).attr("tabindex", 0).attr("role", "button").attr("aria-label", l.nome).attr("data-id", l.id);
-        if (t.simbolo) g.append("path").attr("d", d3.symbol(t.simbolo, t.area)());
-        g.append("text").attr("x", t.simbolo ? 13 : 0).attr("y", 5).attr("text-anchor", t.simbolo ? "start" : "middle").text(l.nome);
+        if (t.glifo) { g.append("circle").attr("class", "sfondo").attr("r", 14); g.append("path").attr("class", "glifo").attr("d", t.glifo); }
+        const aSinistra = t.glifo && l.x > MAPPA.w - 170;
+        g.append("text").attr("x", t.glifo ? (aSinistra ? -19 : 19) : 0).attr("y", 5).attr("text-anchor", t.glifo ? (aSinistra ? "end" : "start") : "middle").text(l.nome);
         g.on("click", () => seleziona(l.id)).on("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seleziona(l.id); } });
       });
 
