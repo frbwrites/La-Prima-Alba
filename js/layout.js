@@ -4,7 +4,7 @@
   const voci = [
     ["Lore", null],
     ["Personaggi", "pages/personaggi.html"],
-    ["Mappa", null],
+    ["Mappa", "pages/mappa.html"],
     ["Alberi genealogici", "pages/alberi.html"],
   ];
   const qui = location.pathname.split("/").pop();
