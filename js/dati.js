@@ -6,7 +6,7 @@
   const TIPI_RELAZIONE = ["trasformato", "genitore", "fratelli", "gemelli", "amore"];
 
   async function leggi(file) {
-    const risposta = await fetch(file);
+    const risposta = await fetch(file, { cache: "no-cache" });
     if (!risposta.ok) throw new Error("Impossibile leggere " + file + " (" + risposta.status + ")");
     return risposta.json();
   }
