@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Verifica dati · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css">
+  <style>
+    main { max-width: 960px; margin: 0 auto; padding: 2rem 1.25rem 4rem; }
+    h2 { margin-top: 2.5rem; }
+    .ok { color: #8fd19e; }
+    .ko li { color: #ff9a9a; }
+    .gruppo { margin: 1.5rem 0 .5rem; padding-left: .7rem; border-left: 6px solid var(--petrolio); font-family: var(--font-titoli); font-size: 1.4rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 1.05rem; }
+    th, td { text-align: left; padding: .35rem .6rem; border-bottom: 1px solid rgba(156,198,255,.18); vertical-align: top; }
+    th { font-family: var(--font-titoli); font-weight: 600; color: var(--ghiaccio); }
+    .piccolo { color: var(--avorio-spento); font-size: .95rem; }
+    .verificare { color: #ffd479; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="../index.html">La Prima Alba</a>
+    <span>Pagina di controllo dei dati</span>
+  </header>
+  <main>
+    <p class="piccolo">Pagina di servizio per l’autrice: mostra cosa c’è nei file di <code>data/</code> e segnala errori. Puoi toglierla dal sito quando i dati sono a posto.</p>
+    <div id="esito">Caricamento…</div>
+    <h2>Relazioni da confermare</h2>
+    <ul id="da-verificare"></ul>
+    <h2>Personaggi per casata e famiglia</h2>
+    <div id="elenco"></div>
+  </main>
+
+  <script src="../js/dati.js"></script>
+  <script>
+    const el = (tag, testo, cls) => { const e = document.createElement(tag); if (testo) e.textContent = testo; if (cls) e.className = cls; return e; };
+
+    PrimaAlba.carica("../data/").then(dati => {
+      const nome = id => PrimaAlba.nomeCompleto(dati.persona.get(id));
+
+      // 1. Esito dei controlli
+      const problemi = PrimaAlba.verifica(dati);
+      const esito = document.getElementById("esito");
+      esito.textContent = "";
+      if (problemi.length === 0) {
+        esito.append(el("p", "Nessun errore: " + dati.personaggi.length + " personaggi, " + dati.relazioni.length + " relazioni, " + dati.gruppi.length + " gruppi.", "ok"));
+      } else {
+        const ul = el("ul", "", "ko");
+        problemi.forEach(p => ul.append(el("li", p)));
+        esito.append(el("p", problemi.length + " problemi trovati:"), ul);
+      }
+
+      // 2. Relazioni da confermare
+      const dv = document.getElementById("da-verificare");
+      const lista = dati.relazioni.filter(r => r.daVerificare);
+      if (!lista.length) dv.append(el("li", "Nessuna."));
+      lista.forEach(r => dv.append(el("li", nome(r.da) + " → " + nome(r.a) + " (" + r.tipo + "). " + (r.nota || ""), "verificare")));
+
+      // 3. Elenco per gruppo
+      const contenitore = document.getElementById("elenco");
+      const ordine = [...dati.gruppi, { id: null, nome: "Senza gruppo", colore: "#555" }];
+      ordine.forEach(g => {
+        const membri = dati.personaggi.filter(p => (p.gruppo || null) === g.id);
+        if (!membri.length) return;
+        const titolo = el("div", g.nome + (g.inArrivo ? " (in arrivo)" : ""), "gruppo");
+        titolo.style.borderLeftColor = g.colore;
+        const tab = el("table");
+        const intest = el("tr"); ["Nome", "Stato", "Scheda", "Relazioni"].forEach(t => intest.append(el("th", t)));
+        tab.append(intest);
+        membri.forEach(p => {
+          const riga = el("tr");
+          riga.append(el("td", nome(p.id)), el("td", p.stato + (p.defunto ? " (defunto)" : "")), el("td", p.scheda));
+          const rel = PrimaAlba.relazioniDi(dati, p.id).map(r => {
+            const altro = r.da === p.id ? r.a : r.da;
+            const verso = r.da === p.id ? "→" : "←";
+            return r.tipo + " " + verso + " " + nome(altro);
+          });
+          riga.append(el("td", rel.join("; "), "piccolo"));
+          tab.append(riga);
+        });
+        contenitore.append(titolo, tab);
+      });
+    }).catch(err => {
+      document.getElementById("esito").textContent = "Errore: " + err.message + ". Se apri il file dal computer, usa l’indirizzo GitHub Pages: il caricamento dei dati non funziona da file locale.";
+    });
+  </script>
+</body>
+</html>
