@@ -54,5 +54,40 @@
     return problemi;
   }
 
-  global.PrimaAlba = { carica, nomeCompleto, relazioniDi, verifica, TIPI_RELAZIONE };
+
+  /* Frase leggibile per una relazione vista dal personaggio `id`. */
+  function descrivi(r, id) {
+    const esce = r.da === id;
+    const ruolo = r.ruolo ? " (" + r.ruolo + ")" : "";
+    const t = {
+      trasformato: esce ? ["Ha trasformato", ruolo] : ["Trasformato/a da", ruolo],
+      genitore: esce ? ["Genitore di", ruolo] : ["Figlio/a di", ""],
+      fratelli: ["Fratello/sorella di", ""],
+      gemelli: ["Gemello/a di", ""],
+      amore: esce ? ["Ama", ""] : ["Amato/a da", ""],
+    }[r.tipo];
+    return { etichetta: t[0], nota: t[1], altro: esce ? r.a : r.da };
+  }
+
+  /* Da un link Spotify normale ricava l'indirizzo per l'incorporamento. */
+  function spotifyEmbed(url) {
+    const m = /open\.spotify\.com\/(?:intl-[a-z]+\/)?(playlist|album|track|artist|show|episode)\/([A-Za-z0-9]+)/.exec(url || "");
+    return m ? { src: "https://open.spotify.com/embed/" + m[1] + "/" + m[2], altezza: m[1] === "track" ? 152 : 352 } : null;
+  }
+
+  /* Crea un elemento: h("a", {href: "..", text: ".."}, figli...) */
+  function h(tag, attr, ...figli) {
+    const e = document.createElement(tag);
+    for (const k in (attr || {})) k === "text" ? (e.textContent = attr[k]) : e.setAttribute(k, attr[k]);
+    e.append(...figli);
+    return e;
+  }
+
+  function link(dati, id) {
+    const p = dati.persona.get(id);
+    const href = p.scheda === "completa" ? "personaggio.html?id=" + id : "alberi.html#" + id;
+    return h("a", { href, text: (p.defunto ? "† " : "") + nomeCompleto(p) });
+  }
+
+  global.PrimaAlba = { descrivi, spotifyEmbed, h, link, carica, nomeCompleto, relazioniDi, verifica, TIPI_RELAZIONE };
 })(window);
