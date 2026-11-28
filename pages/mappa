@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mappa di Eden · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=3">
+</head>
+<body>
+  <script src="../js/layout.js?v=3" data-base="../"></script>
+  <script src="../js/dati.js?v=3"></script>
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <main class="contenuto">
+    <h1>Mappa di Eden</h1>
+    <div class="filtri" id="vai" role="group" aria-label="Vai a"></div>
+    <div class="filtri" id="tipi" role="group" aria-label="Cosa mostrare"></div>
+    <div class="area-albero">
+      <div class="tela">
+        <svg id="mappa" role="img" aria-label="Mappa interattiva di Eden"></svg>
+        <div class="zoom"><button id="piu" aria-label="Ingrandisci">+</button><button id="meno" aria-label="Riduci">−</button></div>
+      </div>
+      <aside class="pannello" id="pannello" aria-live="polite"></aside>
+    </div>
+    <p class="nota">Trascina per spostarti, usa la rotella o i pulsanti per lo zoom. Con l’ingrandimento compaiono le etichette di tutti i luoghi.</p>
+  </main>
+  <script>
+    const { h } = PrimaAlba;
+
+    /* Mappa di base. Per aggiungere una versione più dettagliata di una zona
+       (senza etichette), metti l'immagine in assets/mappe/ e aggiungila a `dettagli`:
+       { src: "../assets/mappe/tara-barsei.jpg", x: 1133, y: 696, w: 697, h: 397, da: 2.2 }
+       (x, y, w, h = posizione e dimensione sulla mappa del mondo; da = zoom da cui compare) */
+    const MAPPA = { src: "../assets/mappe/mondo-di-eden.jpg", w: 2048, h: 1878, dettagli: [] };
+    const VISTE = [["Tutto il mondo", [0, 440, 2048, 1100]], ["Regni dell’Ovest", [0, 540, 880, 900]],
+                   ["Regni dell’Est", [1120, 470, 930, 1060]], ["Tara Barsei", [1133, 696, 700, 400]]];
+    const TIPI = {
+      capitale: { nome: "Capitali", simbolo: d3.symbolCircle, area: 300, sempre: true },
+      citta: { nome: "Città", simbolo: d3.symbolCircle, area: 130 },
+      fortezza: { nome: "Fortezze", simbolo: d3.symbolSquare, area: 130 },
+      luogo: { nome: "Luoghi notevoli", simbolo: d3.symbolStar, area: 190 },
+      montagna: { nome: "Montagne", simbolo: d3.symbolTriangle, area: 150 },
+      naturale: { nome: "Luoghi naturali", simbolo: d3.symbolDiamond, area: 140 },
+      regione: { nome: "Nomi delle regioni", simbolo: null, area: 0, sempre: true, spento: true },
+    };
+
+    Promise.all([PrimaAlba.carica("../data/"), fetch("../data/luoghi.json", { cache: "no-cache" }).then(r => r.json())]).then(([d, luoghi]) => {
+      const svg = d3.select("#mappa"), cont = svg.append("g");
+      cont.append("image").attr("href", MAPPA.src).attr("width", MAPPA.w).attr("height", MAPPA.h);
+      MAPPA.dettagli.forEach(x => cont.append("image").attr("class", "dettaglio").attr("href", x.src)
+        .attr("x", x.x).attr("y", x.y).attr("width", x.w).attr("height", x.h).attr("data-da", x.da || 2).style("display", "none"));
+      const strato = cont.append("g");
+      let k = 1, attivi = new Set(Object.keys(TIPI).filter(t => !TIPI[t].spento)), corrente = null;
+
+      const zoom = d3.zoom().scaleExtent([0.4, 8]).translateExtent([[0, 0], [MAPPA.w, MAPPA.h]]).on("zoom", e => {
+        k = e.transform.k; cont.attr("transform", e.transform); aggiorna();
+      });
+      svg.call(zoom);
+
+      function aggiorna() {
+        strato.selectAll(".marcatore")
+          .attr("transform", l => `translate(${l.x},${l.y}) scale(${1 / k})`)
+          .style("display", l => attivi.has(l.tipo) ? null : "none")
+          .classed("etichetta", l => (TIPI[l.tipo].sempre && attivi.has(l.tipo)) || k >= 1.6);
+        cont.selectAll(".dettaglio").style("display", function () { return k >= +this.dataset.da ? null : "none"; });
+      }
+
+      luoghi.forEach(l => {
+        const t = TIPI[l.tipo];
+        const g = strato.append("g").datum(l).attr("class", "marcatore " + l.tipo).attr("tabindex", 0).attr("role", "button").attr("aria-label", l.nome).attr("data-id", l.id);
+        if (t.simbolo) g.append("path").attr("d", d3.symbol(t.simbolo, t.area)());
+        g.append("text").attr("x", t.simbolo ? 13 : 0).attr("y", 5).attr("text-anchor", t.simbolo ? "start" : "middle").text(l.nome);
+        g.on("click", () => seleziona(l.id)).on("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); seleziona(l.id); } });
+      });
+
+      function vai([x, y, w, hh], durata) {
+        const W = svg.node().clientWidth, H = svg.node().clientHeight, s = Math.min(W / w, H / hh);
+        svg.transition().duration(durata == null ? 500 : durata).call(zoom.transform, d3.zoomIdentity.translate((W - w * s) / 2 - x * s, (H - hh * s) / 2 - y * s).scale(s));
+      }
+
+      function seleziona(id, centra) {
+        const l = luoghi.find(x => x.id === id); if (!l) return;
+        corrente = id;
+        if (!attivi.has(l.tipo)) { attivi.add(l.tipo); aggiornaTipi(); }
+        strato.selectAll(".marcatore").classed("selezionato", x => x.id === id);
+        if (centra) vai([l.x - 200, l.y - 130, 400, 260]);
+        aggiorna();
+        const pn = document.getElementById("pannello");
+        pn.replaceChildren(h("h2", { text: l.nome }),
+          h("p", { class: "nota", text: [TIPI[l.tipo].nome.replace(/^Nomi delle /, "").replace(/e$/, "e"), l.regione].filter(Boolean).join(" · ") }),
+          h("p", { text: l.descrizione || "Descrizione in preparazione." }));
+        if (l.approssimato) pn.append(h("p", { class: "avviso", text: "Posizione approssimativa sulla mappa." }));
+        const legami = [...(l.gruppi || []).map(g => d.gruppo.get(g)).filter(Boolean).map(g => h("li", {}, h("a", { href: "alberi.html#" + g.id, text: g.nome }))),
+                        ...(l.personaggi || []).filter(p => d.persona.has(p)).map(p => h("li", {}, PrimaAlba.link(d, p)))];
+        if (legami.length) pn.append(h("h3", { text: "Legato a" }), h("ul", {}, ...legami));
+      }
+
+      // pulsanti
+      const vaiBox = document.getElementById("vai");
+      VISTE.forEach(([nome, box]) => { const b = h("button", { type: "button", text: nome }); b.onclick = () => vai(box); vaiBox.append(b); });
+      const tipiBox = document.getElementById("tipi");
+      function aggiornaTipi() { tipiBox.querySelectorAll("button").forEach(b => b.setAttribute("aria-pressed", String(attivi.has(b.dataset.tipo)))); aggiorna(); }
+      Object.entries(TIPI).forEach(([t, v]) => {
+        const b = h("button", { type: "button", text: v.nome }); b.dataset.tipo = t;
+        b.onclick = () => { attivi.has(t) ? attivi.delete(t) : attivi.add(t); aggiornaTipi(); };
+        tipiBox.append(b);
+      });
+      document.getElementById("piu").onclick = () => svg.transition().call(zoom.scaleBy, 1.4);
+      document.getElementById("meno").onclick = () => svg.transition().call(zoom.scaleBy, 1 / 1.4);
+      document.getElementById("pannello").append(h("p", { class: "nota", text: "Tocca un luogo per leggerne la scheda." }));
+
+      aggiornaTipi();
+      const hash = decodeURIComponent(location.hash.slice(1));
+      if (hash && luoghi.some(l => l.id === hash)) { vai(VISTE[0][1], 0); seleziona(hash, true); } else vai(VISTE[0][1], 0);
+    }).catch(e => { document.getElementById("pannello").textContent = "Errore: " + e.message; });
+  </script>
+</body>
+</html>
