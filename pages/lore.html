@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lore · La Prima Alba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/style.css?v=4">
+</head>
+<body>
+  <script src="../js/layout.js?v=4" data-base="../"></script>
+  <script src="../js/dati.js?v=4"></script>
+  <script src="../js/lore.js?v=4"></script>
+  <main class="contenuto">
+    <h1>Lore</h1>
+    <p><input type="search" id="cerca" placeholder="Cerca nella lore…" aria-label="Cerca nella lore" autocomplete="off"></p>
+    <div id="risultati"></div>
+    <div id="categorie"></div>
+  </main>
+  <script>
+    const { h } = PrimaAlba;
+    Lore.carica("../").then(L => {
+      const cat = document.getElementById("categorie"), ris = document.getElementById("risultati");
+      L.categorie.forEach(c => {
+        const note = L.note.filter(n => n.categoria === c.nome);
+        cat.append(h("details", { class: "categoria" }, h("summary", { text: `${c.nome} (${note.length})` }), Lore.albero(L, note, null)));
+      });
+      const estratto = (n, q) => {
+        const t = n.testo, i = Lore.norm(t).indexOf(q);
+        if (i < 0) return n.riassunto;
+        return (i > 60 ? "…" : "") + t.slice(Math.max(0, i - 60), i + 140) + "…";
+      };
+      document.getElementById("cerca").addEventListener("input", e => {
+        const q = Lore.norm(e.target.value);
+        ris.replaceChildren(); cat.style.display = q ? "none" : "";
+        if (!q) return;
+        const tro = L.note.map(n => ({ n, p: Lore.norm(n.titolo).includes(q) ? 0 : n.alias.some(a => Lore.norm(a).includes(q)) ? 1 : Lore.norm(n.testo).includes(q) ? 2 : 9 }))
+          .filter(x => x.p < 9).sort((a, b) => a.p - b.p || a.n.titolo.localeCompare(b.n.titolo, "it"));
+        if (!tro.length) { ris.append(h("p", { class: "nota", text: "Nessun risultato." })); return; }
+        ris.append(h("ul", { class: "risultati" }, ...tro.map(({ n }) => h("li", {},
+          h("a", { href: Lore.href(n), text: n.titolo }), h("span", { class: "nota", text: " · " + [n.categoria, ...n.cartelle].join(" › ") }),
+          h("p", { class: "nota", text: estratto(n, q) })))));
+      });
+    }).catch(e => document.getElementById("categorie").append(h("p", { text: "Errore: " + e.message })));
+  </script>
+</body>
+</html>
