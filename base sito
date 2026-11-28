@@ -7,7 +7,7 @@ export default defineConfig({
   base: '/nome-repository', // Ometti questa riga se usi un dominio personalizzato o username.github.io
   integrations: [
     starlight({
-      title: 'Il Mio Mondo & Lore',
+      title: 'Il mondo del Contrappasso',
     }),
   ],
 });
