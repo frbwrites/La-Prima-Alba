@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
   <title>Scheda · La Prima Alba</title>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Cormorant+SC:wght@500;600&family=UnifrakturCook:wght@700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="../css/tema.css">
+  <link rel="stylesheet" href="../css/pagine.css">
 </head>
 <body>
   <script src="../js/layout.js?v=5" data-base="../"></script>
   <script src="../js/dati.js?v=5"></script>
-  <main class="contenuto scheda" id="scheda"></main>
+  <script src="../js/spoiler.js"></script>
+  <script src="../js/schede.js"></script>
+  <main class="scheda-pagina" id="scheda"></main>
   <script>
     const { h } = PrimaAlba;
     const radice = document.getElementById("scheda");
@@ -18,30 +22,66 @@
       const id = new URLSearchParams(location.search).get("id");
       const p = d.persona.get(id);
       if (!p) { radice.append(h("p", { text: "Personaggio non trovato." }), h("a", { class: "btn", href: "personaggi.html", text: "Torna ai personaggi" })); return; }
-      const g = d.gruppo.get(p.gruppo);
-      document.title = PrimaAlba.nomeCompleto(p) + " · La Prima Alba";
+      const g = d.gruppo.get(p.gruppo), nome = PrimaAlba.nomeCompleto(p);
+      document.title = nome + " · La Prima Alba";
+      radice.style.setProperty("--accent", Schede.accento(d, p));
 
-      const pallino = h("span", { class: "pallino" }); pallino.style.background = g ? g.colore : "var(--elettrico)";
-      radice.append(h("h1", { text: PrimaAlba.nomeCompleto(p) }));
-      radice.append(h("p", { class: "meta" }, pallino,
-        [p.ruolo, g && g.nome, p.stato + (p.defunto ? ", defunto/a" : ""), p.cognomePrecedente && "già " + p.cognomePrecedente].filter(Boolean).join(" · ")));
+      // --- intestazione: ritratto + nome
+      const chips = [];
+      if (g) chips.push(h("a", { class: "chip", href: "alberi.html#" + g.id, text: g.nome }));
+      chips.push(h("span", { class: "chip", text: p.stato === "mortale" ? "Mortale" : "Immortale" }));
+      if (p.defunto) chips.push(h("span", { class: "chip", text: "† Defunto/a" }));
+      if (p.cognomePrecedente) chips.push(h("span", { class: "chip", text: "già " + p.cognomePrecedente }));
+      const testo = h("div", {}, h("div", { class: "chips" }, ...chips), h("h1", { text: nome }));
+      if (p.ruolo) testo.append(h("p", { class: "ruolo-grande", text: p.ruolo }));
+      if (p.citazione) testo.append(h("blockquote", { class: "citazione-grande", text: p.citazione.replace(/^[“"]|[”"]$/g, "") }));
+      testo.append(Spoiler.controllo());
+      radice.append(h("div", { class: "hero-scheda" }, Schede.ritratto(d, p, "../"), testo));
 
-      if (p.immagine) radice.append(h("img", { class: "ritratto", src: "../" + p.immagine, alt: PrimaAlba.nomeCompleto(p), width: 320 }));
-      if (p.citazione) radice.append(h("blockquote", { text: p.citazione }));
-      radice.append(h("p", { text: p.descrizione || "Scheda in preparazione." }));
+      const corpo = h("div", { class: "corpo-scheda" });
+      radice.append(corpo);
 
-      const sp = PrimaAlba.spotifyEmbed(p.spotify);
-      if (sp || p.pinterest) radice.append(h("h2", { text: "Musica e immagini" }));
-      if (sp) radice.append(h("iframe", { src: sp.src, height: sp.altezza, loading: "lazy", title: "Spotify", allow: "encrypted-media" }));
-      if (p.pinterest) radice.append(h("p", {}, h("a", { class: "btn", href: p.pinterest, target: "_blank", rel: "noopener", text: "Apri il moodboard su Pinterest" })));
+      // --- descrizione
+      const desc = h("section", { class: "descrizione" }, h("h2", { text: "Chi è" }));
+      if (p.descrizione) p.descrizione.split(/\n\s*\n/).forEach(t => desc.append(h("p", { text: t.trim() })));
+      else desc.append(h("p", { class: "vuoto-scheda", text: "La scheda di questo personaggio è in preparazione." }));
+      corpo.append(desc);
 
+      // --- legami
       const rel = PrimaAlba.relazioniDi(d, id);
       if (rel.length) {
-        const ul = h("ul", { class: "legami" });
-        rel.forEach(r => { const x = PrimaAlba.descrivi(r, id); ul.append(h("li", {}, x.etichetta + " ", PrimaAlba.link(d, x.altro), x.nota)); });
-        radice.append(h("h2", { text: "Legami" }), ul);
+        const gr = h("div", { class: "legami-grid" });
+        rel.forEach(r => {
+          const x = PrimaAlba.descrivi(r, id), q = d.persona.get(x.altro);
+          const mini = h("span", { class: "mini", text: Schede.iniziale(q) }); mini.style.setProperty("--accent", Schede.accento(d, q));
+          const href = q.scheda === "completa" ? "personaggio.html?id=" + q.id : "alberi.html#" + q.id;
+          gr.append(h("a", { class: "legame", href }, mini, h("span", {}, h("small", { text: x.etichetta + x.nota }), h("strong", { text: (q.defunto ? "† " : "") + PrimaAlba.nomeCompleto(q) }))));
+        });
+        corpo.append(h("section", {}, h("h2", { text: "Legami" }), gr));
       }
-      radice.append(h("p", {}, h("a", { class: "btn", href: "alberi.html#" + id, text: "Vedi nell’albero genealogico" })), h("p", {}, h("a", { href: "personaggi.html", text: "Tutti i personaggi" })));
+
+      // --- musica e moodboard
+      const sp = PrimaAlba.spotifyEmbed(p.spotify);
+      if (sp || p.pinterest) {
+        const sez = h("section", {}, h("h2", { text: "Musica e moodboard" }));
+        if (sp) sez.append(h("iframe", { src: sp.src, height: sp.altezza, loading: "lazy", title: "Playlist Spotify di " + nome, allow: "encrypted-media" }));
+        if (p.pinterest) sez.append(h("p", {}, h("a", { class: "btn", href: p.pinterest, target: "_blank", rel: "noopener", text: "Apri il moodboard su Pinterest" })));
+        corpo.append(sez);
+      }
+
+      // --- altre immagini (la prima è il ritratto)
+      const altre = Schede.immaginiDi(p).slice(1);
+      if (altre.length) corpo.append(h("section", {}, h("h2", { text: "Immagini" }), h("div", { class: "galleria" }, ...altre.map(im => Spoiler.figura({ src: "../" + im.src, alt: im.didascalia || nome, spoiler: im.spoiler, didascalia: im.didascalia })))));
+
+      // --- scheda precedente / successiva
+      const elenco = d.personaggi.filter(x => x.scheda === "completa"), i = elenco.findIndex(x => x.id === id);
+      if (elenco.length > 1) {
+        const pr = elenco[(i - 1 + elenco.length) % elenco.length], su = elenco[(i + 1) % elenco.length];
+        radice.append(h("nav", { class: "naviga-schede", "aria-label": "Altre schede" },
+          h("a", { href: "personaggio.html?id=" + pr.id, text: "← " + PrimaAlba.nomeCompleto(pr) }),
+          h("a", { href: "personaggi.html", text: "Tutti" }),
+          h("a", { href: "personaggio.html?id=" + su.id, text: PrimaAlba.nomeCompleto(su) + " →" })));
+      }
     }).catch(e => radice.append(h("p", { text: "Errore: " + e.message })));
   </script>
 </body>
