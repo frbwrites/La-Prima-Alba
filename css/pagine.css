@@ -120,3 +120,63 @@ a.legame:hover { border-color: var(--accent); transform: translateY(-2px); }
 .striscia .personaggio-card { width: 190px; }
 .centro { margin-top: 2.4rem; text-align: center; }
 .sezione:last-of-type { padding-bottom: 1.5rem; }
+
+/* ==========================================================
+   Testate di pagina, link al libro, alberi e mappa
+   ========================================================== */
+.testata { text-align: center; padding: .6rem 0 1.2rem; }
+.testata h1 { margin: 0; font-family: var(--font-gotico); font-weight: 700; font-size: clamp(2.8rem, 6.5vw, 4.6rem); line-height: 1; text-shadow: 0 0 46px rgba(59,125,221,.5); }
+.testata .sottotitolo { margin: .7rem auto 0; max-width: 36rem; }
+.fregio-corto { max-width: 300px; margin: .8rem auto 0; height: 30px; background-size: auto 30px; }
+
+/* Piè di pagina */
+.link-footer { display: flex; flex-wrap: wrap; justify-content: center; gap: .4rem 1.6rem; margin: 0 0 1rem; font-family: var(--font-titoli); font-size: 1.15rem; }
+.link-footer a { text-decoration: none; padding-bottom: 2px; border-bottom: 1px solid rgba(156,198,255,.35); } .link-footer a:hover { border-color: #fff; }
+
+/* Link al libro (home) */
+.link-libro { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 1.1rem; margin: 0; padding: 0; list-style: none; }
+.link-card { display: flex; align-items: center; gap: 1.1rem; height: 100%; padding: 1.3rem 1.5rem; text-decoration: none; color: inherit; background: var(--vetro); border: 1px solid var(--bordo); border-radius: var(--raggio); transition: transform .25s, border-color .25s, box-shadow .25s; }
+.link-card:hover { transform: translateY(-4px); border-color: rgba(156,198,255,.55); box-shadow: 0 16px 40px rgba(59,125,221,.2); color: inherit; }
+.link-card.principale { background: linear-gradient(135deg, rgba(42,99,196,.55), rgba(59,125,221,.28)); border-color: rgba(156,198,255,.5); }
+.link-card svg { flex: none; width: 2.6rem; height: 2.6rem; fill: none; stroke: var(--ghiaccio); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.link-card span { flex: 1; } .link-card strong { display: block; font-family: var(--font-titoli); font-weight: 600; font-size: 1.5rem; line-height: 1.15; }
+.link-card small { display: block; margin-top: .2rem; color: var(--avorio-spento); font-size: 1.02rem; line-height: 1.35; }
+.link-card em { font-style: normal; font-size: 1.4rem; color: var(--elettrico); }
+
+/* Selettori degli alberi */
+.righe-tab { display: grid; gap: .6rem; margin-bottom: 1.4rem; }
+.riga-tab { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; }
+.riga-tab .filtri { margin: 0; }
+.etichetta-riga { min-width: 5.5rem; font-family: var(--font-titoli); color: var(--avorio-spento); }
+.legenda { display: flex; flex-wrap: wrap; gap: .5rem 1.6rem; margin: 1.1rem 0 .4rem; padding: 0; list-style: none; font-size: 1.02rem; color: var(--avorio-spento); }
+.legenda li { display: flex; align-items: center; gap: .55rem; } .croce-leg { width: 38px; text-align: center; color: var(--avorio); }
+
+/* Tela e pannelli (alberi e mappa) */
+.tela { border-radius: 16px; box-shadow: inset 0 0 70px rgba(0,0,0,.4), 0 14px 44px rgba(0,0,0,.35); }
+#albero { background: radial-gradient(ellipse 70% 80% at 50% 40%, #0f1a29, #090e16); }
+.zoom button { width: 2.4rem; height: 2.4rem; font-size: 1.3rem; background: rgba(16,36,60,.85); border: 1px solid var(--bordo); border-radius: 10px; backdrop-filter: blur(8px); transition: background .2s; }
+.zoom button:hover { background: rgba(59,125,221,.5); }
+.pannello { --accent: #3b7ddd; border-top: 3px solid var(--accent); }
+.pannello-testa { display: flex; align-items: center; gap: .9rem; margin-bottom: .8rem; }
+.pannello-testa h2 { margin: 0; font-size: 1.6rem; line-height: 1.15; } .pannello-testa .nota { margin: .15rem 0 0; font-size: 1rem; }
+.pannello .mini, .badge-tipo { flex: none; display: grid; place-items: center; width: 3rem; height: 3rem; border-radius: 50%; border: 1px solid var(--accent); background: radial-gradient(circle, color-mix(in srgb, var(--accent) 30%, #0a111b), #0a111b); }
+.pannello .mini { font-family: var(--font-gotico); font-size: 1.7rem; color: color-mix(in srgb, var(--accent) 80%, #fff); }
+.badge-tipo svg { width: 1.5rem; height: 1.5rem; fill: var(--ghiaccio); }
+.rel-lista { list-style: none; margin: .4rem 0 1rem; padding: 0; display: grid; gap: .5rem; }
+.rel-lista li { padding: .5rem .8rem; background: rgba(59,125,221,.08); border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; line-height: 1.3; }
+.rel-lista small { display: block; color: var(--avorio-spento); font-size: .92rem; }
+
+/* Nodi dell'albero */
+#albero .nodo .corpo { fill: #0f1a29; stroke-width: 1.5; transition: fill .2s; }
+#albero .nodo:hover .corpo { fill: #16263a; }
+#albero .nodo.selezionato .corpo { fill: #1c3556; stroke-width: 2.5; }
+#albero .nodo text { font-size: 16px; font-weight: 600; }
+#albero .nodo .sotto { font-size: 11.5px; font-weight: 500; }
+#albero .arco { stroke-width: 1.8; opacity: .75; }
+
+/* Filtri della mappa */
+.filtri .chip-tipo { display: inline-flex; align-items: center; gap: .45rem; }
+.chip-tipo .ic svg { display: block; width: 1.05rem; height: 1.05rem; fill: currentColor; }
+#mappa { border-radius: 16px; }
+
+.badge-tipo { font-family: var(--font-gotico); font-size: 1.7rem; color: var(--ghiaccio); }
